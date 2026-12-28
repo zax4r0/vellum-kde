@@ -1,0 +1,66 @@
+/*
+ * Vellum M3 Dark — Optional Firefox userChrome.css
+ *
+ * Install:
+ *   1. Open about:config -> set toolkit.legacyUserProfileCustomizations.stylesheets = true
+ *   2. (Recommended) Set browser.tabs.inTitlebar = 0 to use Vellum's native Klassy Frost titlebar
+ *   3. Copy this file to ~/.mozilla/firefox/<your-profile>/chrome/userChrome.css and restart Firefox
+ */
+
+:root {
+  --vellum-bg: #171c23;
+  --vellum-surface: #1f252f;
+  --vellum-well: #0e1217;
+  --vellum-high: #272e3a;
+  --vellum-accent: #6ea8fe;
+  --vellum-fg: #e2e6ed;
+  --vellum-muted: #98a2b2;
+
+  --toolbar-bgcolor: var(--vellum-bg) !important;
+  --toolbar-color: var(--vellum-fg) !important;
+  --lwt-accent-color: var(--vellum-bg) !important;
+  --lwt-text-color: var(--vellum-fg) !important;
+  --toolbar-field-background-color: var(--vellum-well) !important;
+  --toolbar-field-color: var(--vellum-fg) !important;
+  --toolbar-field-border-color: transparent !important;
+  --toolbar-field-focus-border-color: var(--vellum-accent) !important;
+  --tab-selected-bgcolor: var(--vellum-high) !important;
+  --tab-selected-textcolor: var(--vellum-fg) !important;
+  --chrome-content-separator-color: transparent !important;
+}
+
+#navigator-toolbox {
+  background-color: var(--vellum-bg) !important;
+  border-bottom: none !important;
+}
+
+/* Borderless M3 tonal tabs with 5px radius */
+.tab-background {
+  border-radius: 5px !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 120ms ease-out !important;
+}
+
+.tabbrowser-tab:hover .tab-background:not([selected]) {
+  background-color: rgba(226, 230, 237, 0.07) !important;
+}
+
+/* Recessed M3 URL bar well */
+#urlbar-background {
+  border-radius: 5px !important;
+  border: none !important;
+  background-color: var(--vellum-well) !important;
+  box-shadow: none !important;
+}
+
+#urlbar[focused="true"] > #urlbar-background {
+  outline: 1px solid var(--vellum-accent) !important;
+}
+
+/* Clean borderless toolbar buttons */
+toolbar .toolbarbutton-1 > .toolbarbutton-icon,
+toolbar .toolbarbutton-1 > .toolbarbutton-badge-stack {
+  border-radius: 5px !important;
+  transition: background-color 120ms ease-out !important;
+}

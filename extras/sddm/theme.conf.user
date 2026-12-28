@@ -1,0 +1,15 @@
+# Vellum M3 Dark — Optional Breeze SDDM Login Screen Override
+#
+# Install:
+#   sudo cp extras/sddm/theme.conf.user /usr/share/sddm/themes/breeze/theme.conf.user
+#
+# Tip: You can also click "Apply Plasma Settings..." in
+#   System Settings -> Colors & Themes -> Login Screen (SDDM)
+# to sync your Vellum cursor (Win10OS-cursors), font, and color scheme automatically.
+
+[General]
+type=color
+color=#13171d
+background=
+needsFullUserModel=false
+fontSize=10
