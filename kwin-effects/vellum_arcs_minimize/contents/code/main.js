@@ -15,9 +15,21 @@
 
 class VellumArcsMinimizeEffect {
     constructor() {
-        effects.windowMinimized.connect(this.onMinimized.bind(this));
-        effects.windowUnminimized.connect(this.onUnminimized.bind(this));
+        effects.windowAdded.connect(this.manage.bind(this));
+        for (const window of effects.stackingOrder) {
+            this.manage(window);
+        }
         effect.animationEnded.connect(this.cleanup.bind(this));
+    }
+
+    manage(window) {
+        window.minimizedChanged.connect(() => {
+            if (window.minimized) {
+                this.onMinimized(window);
+            } else {
+                this.onUnminimized(window);
+            }
+        });
     }
 
     cancelAll(window) {
