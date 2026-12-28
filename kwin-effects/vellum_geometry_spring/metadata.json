@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Vellum Theme Pack"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Vellum critically-damped OutQuint spring animation for window tiling, snapping, and programmatic geometry changes.",
+        "EnabledByDefault": false,
+        "Id": "vellum_geometry_spring",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vellum Geometry Spring"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

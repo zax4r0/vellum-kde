@@ -34,12 +34,13 @@ rm -rf \
   "$HOME/.local/share/kwin/effects/vellum_arcs_maximize" \
   "$HOME/.local/share/kwin/effects/vellum_arcs_minimize" \
   "$HOME/.local/share/kwin/effects/vellum_window_spring" \
+  "$HOME/.local/share/kwin/effects/vellum_geometry_spring" \
   "$HOME/.local/share/konsole/VellumDark.colorscheme" \
   "$HOME/.local/share/konsole/VellumLight.colorscheme" \
   "$HOME/.local/share/konsole/Vellum.profile"
 
 # Ensure Vellum KWin plugin keys are disabled
-for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum_window_spring; do
+for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum_window_spring vellum_geometry_spring; do
   kwriteconfig6 --file kwinrc --group Plugins --key "${eff}Enabled" false 2>/dev/null || true
 done
 

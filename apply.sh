@@ -101,11 +101,18 @@ kwriteconfig6 --file kwinrc --group Plugins --key kinetic_fadingpopupsEnabled fa
 kwriteconfig6 --file kwinrc --group Plugins --key kinetic_maximizeEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key kinetic_scaleEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key kinetic_squashEnabled false
+kwriteconfig6 --file kwinrc --group Plugins --key dimscreenEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key fullscreenEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key slidebackEnabled true
+kwriteconfig6 --file kwinrc --group Effect-slide --key HorizontalGap 24
+kwriteconfig6 --file kwinrc --group Effect-slide --key SlideBackground true
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_origin_popupsEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_arcs_maximizeEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_arcs_minimizeEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_window_springEnabled true
-kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_geometry_changeEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key vellum_geometry_springEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_geometry_changeEnabled false
 
 # GTK3, GTK4 & libadwaita Vellum M3 theme (switch away from stale themes to Breeze + Vellum M3 gtk.css)
 mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"

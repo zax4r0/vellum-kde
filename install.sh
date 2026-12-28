@@ -53,7 +53,7 @@ cp -r "$SCRIPT_DIR/look-and-feel/org.kde.vellum.dark.desktop" "$HOME/.local/shar
 cp -r "$SCRIPT_DIR/look-and-feel/org.kde.vellum.light.desktop" "$HOME/.local/share/plasma/look-and-feel/"
 
 # 6. Custom Vellum KWin Scripted Animation Effects
-for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum_window_spring; do
+for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum_window_spring vellum_geometry_spring; do
   rm -rf "$HOME/.local/share/kwin/effects/$eff"
   cp -r "$SCRIPT_DIR/kwin-effects/$eff" "$HOME/.local/share/kwin/effects/"
 done

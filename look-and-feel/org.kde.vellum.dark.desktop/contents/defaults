@@ -50,11 +50,16 @@ kinetic_fadingpopupsEnabled=false
 kinetic_maximizeEnabled=false
 kinetic_scaleEnabled=false
 kinetic_squashEnabled=false
+dimscreenEnabled=true
+fullscreenEnabled=true
+slideEnabled=true
+slidebackEnabled=true
 vellum_origin_popupsEnabled=true
 vellum_arcs_maximizeEnabled=true
 vellum_arcs_minimizeEnabled=true
 vellum_window_springEnabled=true
-kwin4_effect_geometry_changeEnabled=true
+vellum_geometry_springEnabled=true
+kwin4_effect_geometry_changeEnabled=false
 
 [ksplashrc][KSplash]
 Theme=org.kde.vellum.dark.desktop
