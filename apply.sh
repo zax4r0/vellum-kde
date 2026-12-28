@@ -170,6 +170,12 @@ fi
 
 if command -v qdbus6 >/dev/null 2>&1; then
   qdbus6 org.kde.KWin /KWin reconfigure || true
+  for eff in slideback fadingpopups scale squash maximize kinetic_fadingpopups kinetic_maximize kinetic_scale kinetic_squash kwin4_effect_geometry_change; do
+    qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect "$eff" >/dev/null 2>&1 || true
+  done
+  for eff in blur contrast dialogparent dimscreen fullscreen slide vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum_window_spring vellum_geometry_spring; do
+    qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect "$eff" >/dev/null 2>&1 || true
+  done
 elif command -v qdbus >/dev/null 2>&1; then
   qdbus org.kde.KWin /KWin reconfigure || true
 fi
