@@ -111,7 +111,7 @@ kwriteconfig6 --file kwinrc --group Plugins --key kinetic_squashEnabled false
 kwriteconfig6 --file kwinrc --group Plugins --key dimscreenEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key fullscreenEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key slideEnabled true
-kwriteconfig6 --file kwinrc --group Plugins --key slidebackEnabled true
+kwriteconfig6 --file kwinrc --group Plugins --key slidebackEnabled false
 kwriteconfig6 --file kwinrc --group Effect-slide --key HorizontalGap 24
 kwriteconfig6 --file kwinrc --group Effect-slide --key SlideBackground true
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_origin_popupsEnabled true
