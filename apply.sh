@@ -12,20 +12,24 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Ensure all Global Theme, Aurorae, Plasma Style & KWin assets are installed first
 "$SCRIPT_DIR/install.sh"
 
-# Backup current configs
-BACKUP_DIR="$HOME/.config/vellum-backup-$(date +%Y%m%d-%H%M%S)"
-mkdir -p "$BACKUP_DIR"
-for f in kdeglobals kwinrc breezerc plasmarc ksplashrc; do
-  if [[ -f "$HOME/.config/$f" ]]; then
-    cp -a "$HOME/.config/$f" "$BACKUP_DIR/$f"
-  fi
-done
-for d in gtk-3.0 gtk-4.0; do
-  if [[ -d "$HOME/.config/$d" ]]; then
-    cp -a "$HOME/.config/$d" "$BACKUP_DIR/$d"
-  fi
-done
-echo "==> Backed up current KDE configs to: $BACKUP_DIR"
+# Preserve the user's ORIGINAL pre-Vellum config ONCE — never overwrite on repeat runs!
+ORIG_BACKUP="$HOME/.config/vellum-original-backup"
+if [[ ! -d "$ORIG_BACKUP" ]]; then
+  mkdir -p "$ORIG_BACKUP"
+  for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc; do
+    if [[ -f "$HOME/.config/$f" ]]; then
+      cp -a "$HOME/.config/$f" "$ORIG_BACKUP/$f"
+    fi
+  done
+  for d in gtk-3.0 gtk-4.0; do
+    if [[ -d "$HOME/.config/$d" ]]; then
+      cp -a "$HOME/.config/$d" "$ORIG_BACKUP/$d"
+    fi
+  done
+  echo "==> Saved original pre-Vellum configs to: $ORIG_BACKUP"
+else
+  echo "==> Original pre-Vellum backup already preserved at: $ORIG_BACKUP (not overwritten)"
+fi
 
 if [[ "$MODE" == "dark" ]]; then
   LOOK_AND_FEEL="org.kde.vellum.dark.desktop"

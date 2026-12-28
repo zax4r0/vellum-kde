@@ -58,9 +58,10 @@ for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum
   cp -r "$SCRIPT_DIR/kwin-effects/$eff" "$HOME/.local/share/kwin/effects/"
 done
 
-# 7. Konsole Color Schemes
+# 7. Konsole Color Schemes & Profile
 cp -f "$SCRIPT_DIR/konsole/VellumLight.colorscheme" "$HOME/.local/share/konsole/"
 cp -f "$SCRIPT_DIR/konsole/VellumDark.colorscheme" "$HOME/.local/share/konsole/"
+cp -f "$SCRIPT_DIR/konsole/Vellum.profile" "$HOME/.local/share/konsole/"
 
 # 8. Optional Upstream Dependencies (Klassy, WhiteSur Icons, Win10OS Cursors)
 if [[ "$INSTALL_DEPS" -eq 1 ]]; then

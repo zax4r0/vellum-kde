@@ -89,8 +89,8 @@ Color=144,155,168
 Color=248,250,253
 
 [General]
-Blur=false
+Blur=true
 ColorRandomization=false
 Description=Vellum Dark
-Opacity=1
+Opacity=0.76
 Wallpaper=
