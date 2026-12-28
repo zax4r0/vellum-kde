@@ -25,6 +25,8 @@ mkdir -p \
   "$HOME/.local/share/aurorae/themes" \
   "$HOME/.local/share/kwin/effects" \
   "$HOME/.local/share/konsole" \
+  "$HOME/.local/share/org.kde.syntax-highlighting/themes" \
+  "$HOME/.local/share/wallpapers" \
   "$HOME/.local/share/icons" \
   "$HOME/.icons"
 
@@ -58,10 +60,15 @@ for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum
   cp -r "$SCRIPT_DIR/kwin-effects/$eff" "$HOME/.local/share/kwin/effects/"
 done
 
-# 7. Konsole Color Schemes & Profile
+# 7. Konsole Color Schemes & Profile, Kate/KWrite Syntax Themes, 4K Wallpapers
 cp -f "$SCRIPT_DIR/konsole/VellumLight.colorscheme" "$HOME/.local/share/konsole/"
 cp -f "$SCRIPT_DIR/konsole/VellumDark.colorscheme" "$HOME/.local/share/konsole/"
 cp -f "$SCRIPT_DIR/konsole/Vellum.profile" "$HOME/.local/share/konsole/"
+cp -f "$SCRIPT_DIR/syntax-highlighting/VellumDark.theme" "$HOME/.local/share/org.kde.syntax-highlighting/themes/"
+cp -f "$SCRIPT_DIR/syntax-highlighting/VellumLight.theme" "$HOME/.local/share/org.kde.syntax-highlighting/themes/"
+rm -rf "$HOME/.local/share/wallpapers/Vellum-Dark" "$HOME/.local/share/wallpapers/Vellum-Light"
+cp -r "$SCRIPT_DIR/wallpapers/Vellum-Dark" "$HOME/.local/share/wallpapers/"
+cp -r "$SCRIPT_DIR/wallpapers/Vellum-Light" "$HOME/.local/share/wallpapers/"
 
 # 8. Optional Upstream Dependencies (Klassy, WhiteSur Icons, Win10OS Cursors)
 if [[ "$INSTALL_DEPS" -eq 1 ]]; then

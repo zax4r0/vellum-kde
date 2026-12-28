@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Vellum Theme Pack"
+            }
+        ],
+        "Id": "Vellum-Light",
+        "License": "GPL-3.0-or-later",
+        "Name": "Vellum Light"
+    }
+}

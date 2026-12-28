@@ -46,6 +46,8 @@ Other options:
 | **KWin Motion Effects** | `vellum_origin_popups`, `vellum_arcs_maximize`, `vellum_arcs_minimize`, `vellum_window_spring`, `vellum_geometry_spring` | Pure KWin 6 JavaScript scripted effects (Origin popups opaque halfway, 60% leading-axis Arcs, critically-damped `OutQuint` springs & tiling/snapping) + built-in `dimscreen`, `dialogparent`, `slideback`, `slide`, and `fullscreen`. |
 | **GTK3 / GTK4 / libadwaita** | `gtk/vellum-{dark,light}-gtk{3,4}.css` | Matching M3 tonal surfaces, `5px`/`7px` corners, Frost headers/popovers, monochrome left-only CSD buttons, and Flatpak overrides. |
 | **Konsole** | `VellumDark.colorscheme`, `VellumLight.colorscheme`, `Vellum.profile` | Matching M3 slate & daylight palettes with `76%` frosted blur translucency matching the Klassy titlebar. |
+| **Kate / KWrite / KDevelop** | `syntax-highlighting/Vellum{Dark,Light}.theme` | Matching `KSyntaxHighlighting` themes with `#13171d` / `#f7f9fc` M3 palettes. |
+| **Wallpapers & KRunner** | `wallpapers/Vellum-{Dark,Light}` + centered KRunner | Bundled 4K minimalist tactile wallpapers + centered floating Spotlight-style KRunner (`FreeFloating=true`). |
 | **Extras (Browser, Telegram & SDDM)** | `extras/firefox/userChrome.css`, `extras/telegram/Vellum{Dark,Light}.tdesktop-theme`, `extras/sddm/theme.conf.user` | Optional M3 Firefox CSS, drag-and-drop Telegram Desktop themes, and Breeze SDDM dark override. |
 | **Icons & Cursors** | Auto-fetched if missing by `install.sh` | **WhiteSur-dark / WhiteSur** icons + **Win10OS-cursors**. |
 

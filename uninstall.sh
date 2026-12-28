@@ -37,7 +37,11 @@ rm -rf \
   "$HOME/.local/share/kwin/effects/vellum_geometry_spring" \
   "$HOME/.local/share/konsole/VellumDark.colorscheme" \
   "$HOME/.local/share/konsole/VellumLight.colorscheme" \
-  "$HOME/.local/share/konsole/Vellum.profile"
+  "$HOME/.local/share/konsole/Vellum.profile" \
+  "$HOME/.local/share/org.kde.syntax-highlighting/themes/VellumDark.theme" \
+  "$HOME/.local/share/org.kde.syntax-highlighting/themes/VellumLight.theme" \
+  "$HOME/.local/share/wallpapers/Vellum-Dark" \
+  "$HOME/.local/share/wallpapers/Vellum-Light"
 
 # Ensure Vellum KWin plugin keys are disabled
 for eff in vellum_origin_popups vellum_arcs_maximize vellum_arcs_minimize vellum_window_spring vellum_geometry_spring; do

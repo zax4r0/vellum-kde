@@ -16,7 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ORIG_BACKUP="$HOME/.config/vellum-original-backup"
 if [[ ! -d "$ORIG_BACKUP" ]]; then
   mkdir -p "$ORIG_BACKUP"
-  for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc; do
+  for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc krunnerrc katerc; do
     if [[ -f "$HOME/.config/$f" ]]; then
       cp -a "$HOME/.config/$f" "$ORIG_BACKUP/$f"
     fi
@@ -82,8 +82,14 @@ else
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key BorderSize Tiny
 fi
 
-# Splash Screen
+# Splash Screen, Centered Spotlight KRunner & Kate/KWrite Syntax Theme
 kwriteconfig6 --file ksplashrc --group KSplash --key Theme "$LOOK_AND_FEEL"
+kwriteconfig6 --file krunnerrc --group General --key FreeFloating true
+if [[ "$MODE" == "dark" ]]; then
+  kwriteconfig6 --file katerc --group "KTextEditor Renderer" --key "Color Theme" "Vellum Dark"
+else
+  kwriteconfig6 --file katerc --group "KTextEditor Renderer" --key "Color Theme" "Vellum Light"
+fi
 
 # KWin Frost Blur, Contrast, Modal Veil (dialogparent), and custom Vellum Scripted Motion Effects
 kwriteconfig6 --file kwinrc --group Effect-blur --key BlurStrength 11

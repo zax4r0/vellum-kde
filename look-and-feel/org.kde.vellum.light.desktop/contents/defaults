@@ -63,3 +63,6 @@ kwin4_effect_geometry_changeEnabled=false
 
 [ksplashrc][KSplash]
 Theme=org.kde.vellum.light.desktop
+
+[Wallpaper]
+Image=Vellum-Light
