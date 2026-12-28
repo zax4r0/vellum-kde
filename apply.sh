@@ -16,7 +16,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ORIG_BACKUP="$HOME/.config/vellum-original-backup"
 if [[ ! -d "$ORIG_BACKUP" ]]; then
   mkdir -p "$ORIG_BACKUP"
-  for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc krunnerrc katerc; do
+  for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc krunnerrc katerc dolphinrc kwinrulesrc; do
     if [[ -f "$HOME/.config/$f" ]]; then
       cp -a "$HOME/.config/$f" "$ORIG_BACKUP/$f"
     fi
@@ -62,6 +62,7 @@ kwriteconfig6 --file kdeglobals --group General --key accentColorFromWallpaper t
 kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Union
 kwriteconfig6 --file kdeglobals --group KDE --key unionStyle vellum
 kwriteconfig6 --file kdeglobals --group KDE --key AnimationDurationFactor 1
+kwriteconfig6 --file kdeglobals --group KDE --key SingleClick false
 if [[ -d "$HOME/.local/share/icons/$ICON_THEME" || -d "/usr/share/icons/$ICON_THEME" ]]; then
   kwriteconfig6 --file kdeglobals --group Icons --key Theme "$ICON_THEME"
 fi
@@ -119,6 +120,32 @@ kwriteconfig6 --file kwinrc --group Plugins --key vellum_arcs_minimizeEnabled tr
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_window_springEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key vellum_geometry_springEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_geometry_changeEnabled false
+
+# Dolphin inline previews & clean spacing
+kwriteconfig6 --file dolphinrc --group IconsMode --key PreviewSize 64
+kwriteconfig6 --file dolphinrc --group IconsMode --key IconSize 64
+kwriteconfig6 --file dolphinrc --group General --key ShowFullPath false
+kwriteconfig6 --file dolphinrc --group General --key UseTabForSplittingView true
+kwriteconfig6 --file dolphinrc --group "KFileDialog Settings" --key "Show Inline Previews" true
+
+# KWin Window Rule: Center floating utilities & dialogs (non-destructive merge)
+RULE_ID="vellum-centered-utilities"
+kwriteconfig6 --file kwinrulesrc --group "$RULE_ID" --key Description "Vellum: Center floating utilities & dialogs"
+kwriteconfig6 --file kwinrulesrc --group "$RULE_ID" --key placement 6
+kwriteconfig6 --file kwinrulesrc --group "$RULE_ID" --key placementrule 3
+kwriteconfig6 --file kwinrulesrc --group "$RULE_ID" --key wmclass "kcalc|kcolorchooser|kdialog|org.kde.kcolorschemeeditor|xdg-desktop-portal-kde"
+kwriteconfig6 --file kwinrulesrc --group "$RULE_ID" --key wmclasscomplete false
+kwriteconfig6 --file kwinrulesrc --group "$RULE_ID" --key wmclassmatch 3
+EXISTING_RULES="$(kreadconfig6 --file kwinrulesrc --group General --key rules 2>/dev/null || true)"
+if [[ -z "$EXISTING_RULES" ]]; then
+  kwriteconfig6 --file kwinrulesrc --group General --key rules "$RULE_ID"
+  kwriteconfig6 --file kwinrulesrc --group General --key count 1
+elif [[ ",$EXISTING_RULES," != *",$RULE_ID,"* ]]; then
+  NEW_RULES="${EXISTING_RULES},${RULE_ID}"
+  NEW_COUNT="$(awk -F',' '{print NF}' <<< "$NEW_RULES")"
+  kwriteconfig6 --file kwinrulesrc --group General --key rules "$NEW_RULES"
+  kwriteconfig6 --file kwinrulesrc --group General --key count "$NEW_COUNT"
+fi
 
 # GTK3, GTK4 & libadwaita Vellum M3 theme (switch away from stale themes to Breeze + Vellum M3 gtk.css)
 mkdir -p "$HOME/.config/gtk-3.0" "$HOME/.config/gtk-4.0"

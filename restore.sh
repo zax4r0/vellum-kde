@@ -15,7 +15,7 @@ if [[ -z "${BACKUP_SRC:-}" || ! -d "$BACKUP_SRC" ]]; then
 fi
 
 echo "==> Restoring original pre-Vellum configs from: $BACKUP_SRC"
-for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc; do
+for f in kdeglobals kwinrc breezerc klassyrc plasmarc ksplashrc kcminputrc krunnerrc katerc dolphinrc kwinrulesrc; do
   if [[ -f "$BACKUP_SRC/$f" ]]; then
     cp -a "$BACKUP_SRC/$f" "$HOME/.config/$f"
   fi

@@ -1,0 +1,10 @@
+# Vellum KWin Window Rule: Center floating utility & dialog windows cleanly
+# Merged non-destructively into ~/.config/kwinrulesrc by apply.sh under rule ID: vellum-centered-utilities
+
+[vellum-centered-utilities]
+Description=Vellum: Center floating utilities & dialogs
+placement=6
+placementrule=3
+wmclass=kcalc|kcolorchooser|kdialog|org.kde.kcolorschemeeditor|xdg-desktop-portal-kde
+wmclasscomplete=false
+wmclassmatch=3
