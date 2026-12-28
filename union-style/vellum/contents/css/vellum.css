@@ -1,0 +1,225 @@
+/*
+ * Vellum x Material 3 (M3) Tonal Elevation Overrides for Union 6.8
+ *
+ * Design principles:
+ *   - Uses Material 3 tonal surface contrast instead of boring borders
+ *   - Consistent Frost translucency on popups/menus/tooltips
+ *   - Subtle, crisp 5px/7px rounded corners globally
+ */
+
+:root {
+    /* Subtle, crisp geometry */
+    --corner-radius: 5px;
+    --vellum-surface-radius: 7px;
+    --vellum-pill-radius: 999px;
+
+    /* M3 Tonal Surface Elevation steps (derived from color scheme roles) */
+    --m3-surface-lowest: var(--view-background-alternate-color);
+    --m3-surface-base: var(--window-background-color);
+    --m3-surface-container: var(--window-background-alternate-color);
+    --m3-surface-high: var(--button-active-background-color);
+    --m3-surface-highest: mix(var(--button-active-background-color), var(--window-text-color), 0.08);
+
+    /* Ultra-subtle specular whisper only for floating popups */
+    --m3-outline-whisper: modify-color(var(--window-text-color) set-alpha 0.07);
+
+    /* Consistent Frost translucency (~78-82% tint for blurred popups/menus) */
+    --vellum-frost-popup-bg: modify-color(var(--window-background-alternate-color) set-alpha 0.82);
+    --vellum-frost-tooltip-bg: modify-color(var(--tooltip-background-color) set-alpha 0.84);
+
+    /* M3 Tonal interactive states (elevation + primary tint, zero harsh borders) */
+    --m3-hover-tint: mix(var(--m3-surface-high), var(--highlight-color), 0.14);
+    --m3-pressed-tint: mix(var(--m3-surface-high), var(--highlight-color), 0.24);
+    --m3-toggled-tint: mix(var(--m3-surface-container), var(--highlight-color), 0.28);
+
+    /* Soft diffused elevation shadows */
+    --vellum-popup-shadow: 0px 8px 26px 0px rgba(0, 0, 0, 0.28);
+    --vellum-tooltip-shadow: 0px 4px 14px 0px rgba(0, 0, 0, 0.22);
+    --dialog-shadow: 0px 12px 34px 0px rgba(0, 0, 0, 0.32);
+
+    /* Accessible focus ring (only on keyboard/active focus) */
+    --focus-outline-alpha: 0.45;
+    --focus-outline: 2px solid var(--focus-color);
+
+    --button-default-size: 32px;
+    --button-padding: 7px;
+}
+
+/* ============================================================================
+ * M3 TONAL SURFACES: Separate hierarchy with color contrast, not borders
+ * ========================================================================== */
+
+applicationwindow,
+page,
+pane {
+    background-color: var(--m3-surface-base);
+}
+
+drawer {
+    background-color: var(--m3-surface-lowest);
+    border: none;
+}
+
+/* Elevated tonal cards & groupboxes — NO boring borders! */
+card,
+groupbox {
+    border-radius: var(--vellum-surface-radius);
+    background-color: var(--m3-surface-container);
+    border: none;
+}
+
+/* Recessed tonal input wells — separated by darker surface container, not borders */
+textfield,
+textarea,
+spinbox,
+searchfield {
+    border-radius: var(--corner-radius);
+    background-color: var(--m3-surface-lowest);
+    border: none;
+    padding: 6px 10px;
+
+    &:hovered {
+        background-color: mix(var(--m3-surface-lowest), var(--window-text-color), 0.04);
+    }
+
+    &:active-focus {
+        background-color: mix(var(--m3-surface-lowest), var(--highlight-color), 0.08);
+        outline: 1px solid var(--highlight-color);
+    }
+
+    &:visual-focus {
+        outline: var(--focus-outline);
+    }
+}
+
+/* ============================================================================
+ * FROST: Consistent translucent headers, menus, popups, tooltips
+ * ========================================================================== */
+
+toolbar,
+applicationheader {
+    background-color: var(--header-background-color);
+    border: none;
+}
+
+menu,
+popup {
+    border-radius: var(--vellum-surface-radius);
+    background-color: var(--vellum-frost-popup-bg);
+    border: 1px solid var(--m3-outline-whisper);
+    box-shadow: var(--vellum-popup-shadow);
+    padding: 5px;
+}
+
+tooltip {
+    border-radius: var(--corner-radius);
+    background-color: var(--vellum-frost-tooltip-bg);
+    border: 1px solid var(--m3-outline-whisper);
+    box-shadow: var(--vellum-tooltip-shadow);
+    padding: 6px 10px;
+}
+
+/* ============================================================================
+ * M3 TONAL INTERACTIVE CONTROLS: Color contrast shifts instead of borders
+ * ========================================================================== */
+
+button,
+toolbutton,
+combobox,
+roundbutton,
+delaybutton,
+toolbutton.raised {
+    border-radius: var(--corner-radius);
+    border: none;
+    background-color: var(--m3-surface-high);
+    box-shadow: none;
+
+    &:hovered {
+        background-color: var(--m3-hover-tint);
+        border: none;
+    }
+
+    &:pressed {
+        background-color: var(--m3-pressed-tint);
+        border: none;
+    }
+
+    &:checked {
+        background-color: var(--m3-toggled-tint);
+        border: none;
+    }
+
+    &:visual-focus {
+        outline: var(--focus-outline);
+    }
+}
+
+menuitem {
+    border-radius: var(--corner-radius);
+    padding: 6px 10px;
+    border: none;
+
+    &:hovered,
+    &.with-submenu:highlighted {
+        background-color: var(--m3-hover-tint);
+        border: none;
+    }
+
+    &:pressed,
+    &.with-submenu:pressed {
+        background-color: var(--highlight-color);
+        color: var(--highlight-text-color);
+        border: none;
+    }
+}
+
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate,
+itemviewitem {
+    border-radius: var(--corner-radius);
+    border: none;
+
+    &:hovered {
+        background-color: mix(var(--m3-surface-base), var(--window-text-color), 0.06);
+    }
+
+    &:highlighted {
+        background-color: var(--highlight-color);
+        color: var(--highlight-text-color);
+    }
+}
+
+tabbutton {
+    border-radius: var(--corner-radius);
+    padding: 6px 12px;
+    background-color: transparent;
+    border: none;
+
+    &:hovered {
+        background-color: mix(var(--m3-surface-base), var(--window-text-color), 0.06);
+    }
+
+    &:checked {
+        background-color: var(--m3-toggled-tint);
+        border: none;
+    }
+}
+
+progressbar,
+slider,
+rangeslider {
+    border-radius: var(--vellum-pill-radius);
+}
+
+chip {
+    border-radius: var(--vellum-pill-radius);
+    background-color: var(--m3-surface-high);
+    border: none;
+}
+
+overlay.modal {
+    background-color: rgba(0, 0, 0, 0.30);
+}

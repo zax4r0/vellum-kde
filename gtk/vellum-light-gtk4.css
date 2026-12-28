@@ -1,0 +1,110 @@
+@import 'colors.css';
+
+/* Vellum x Material 3 (M3) Light — GTK4 & libadwaita */
+@define-color accent_color #2f6fc4;
+@define-color accent_bg_color #2f6fc4;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #f3f6fb;
+@define-color window_fg_color #1a1f26;
+@define-color view_bg_color #f7f9fc;
+@define-color view_fg_color #1a1f26;
+@define-color headerbar_bg_color rgba(226, 232, 242, 0.86);
+@define-color headerbar_fg_color #1a1f26;
+@define-color headerbar_border_color transparent;
+@define-color headerbar_backdrop_color rgba(235, 240, 247, 0.82);
+@define-color headerbar_shade_color transparent;
+@define-color card_bg_color #e8edf5;
+@define-color card_fg_color #1a1f26;
+@define-color card_shade_color transparent;
+@define-color popover_bg_color rgba(234, 239, 246, 0.88);
+@define-color popover_fg_color #1a1f26;
+@define-color dialog_bg_color #f3f6fb;
+@define-color dialog_fg_color #1a1f26;
+@define-color sidebar_bg_color #edf1f7;
+@define-color sidebar_fg_color #1a1f26;
+@define-color sidebar_shade_color transparent;
+
+:root {
+  --accent-color: #2f6fc4;
+  --accent-bg-color: #2f6fc4;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: #f3f6fb;
+  --window-fg-color: #1a1f26;
+  --view-bg-color: #f7f9fc;
+  --view-fg-color: #1a1f26;
+  --headerbar-bg-color: rgba(226, 232, 242, 0.86);
+  --headerbar-fg-color: #1a1f26;
+  --headerbar-border-color: transparent;
+  --card-bg-color: #e8edf5;
+  --card-fg-color: #1a1f26;
+  --popover-bg-color: rgba(234, 239, 246, 0.88);
+  --popover-fg-color: #1a1f26;
+  --dialog-bg-color: #f3f6fb;
+  --sidebar-bg-color: #edf1f7;
+  --window-radius: 6px;
+  --card-radius: 7px;
+  --popover-radius: 7px;
+  --button-radius: 5px;
+}
+
+window.csd {
+  border-radius: 6px;
+  outline: 1px solid rgba(26, 31, 38, 0.10);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+window.csd.maximized,
+window.csd.fullscreen,
+window.csd.tiled {
+  border-radius: 0;
+  outline: none;
+}
+
+headerbar {
+  background-color: @headerbar_bg_color;
+  box-shadow: none;
+  border: none;
+}
+
+windowcontrols > button {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: rgba(26, 31, 38, 0.55);
+  min-width: 24px;
+  min-height: 24px;
+  transition: color 120ms ease-out;
+}
+
+windowcontrols > button:hover {
+  background: transparent;
+  color: rgba(26, 31, 38, 1.0);
+}
+
+button {
+  border-radius: 5px;
+  border: none;
+  box-shadow: none;
+  transition: background-color 120ms ease-out;
+}
+
+entry,
+text {
+  border-radius: 5px;
+  border: none;
+}
+
+popover > contents {
+  border-radius: 7px;
+  background-color: @popover_bg_color;
+  border: 1px solid rgba(26, 31, 38, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+.card,
+list.boxed-list {
+  border-radius: 7px;
+  background-color: @card_bg_color;
+  box-shadow: none;
+  border: none;
+}

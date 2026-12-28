@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Vellum Light
+Comment=Vellum window decoration with seamless Frost header, 1px hairline border, and minimalist chevron controls.
+X-KDE-PluginInfo-Author=Inspired by Niccolò Venerandi's Tokamak proposal
+X-KDE-PluginInfo-Name=Vellum-Light
+X-KDE-PluginInfo-Version=1.0
+X-KDE-PluginInfo-License=GPL-2.0-or-later
+X-KDE-PluginInfo-EnabledByDefault=true

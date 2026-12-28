@@ -1,0 +1,12 @@
+{
+    "input-type": "css",
+    "input-version": 1,
+    "name": "Vellum (Union)",
+    "description": "Vellum-inspired KDE Plasma style built on Union 6.8 (Pastel, Frost, Glaze materials).",
+    "version": "6.8",
+    "license": "BSD-2-Clause",
+    "url": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/",
+    "authors": [
+        "Inspired by Niccolò Venerandi's Tokamak proposal"
+    ]
+}

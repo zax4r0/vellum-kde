@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Inspired by Niccolò Venerandi's Tokamak proposal"
+            }
+        ],
+        "Category": "Window Open/Close Animation",
+        "Description": "Vellum critically-damped Spring open/close animation for windows and dialogs (opaque halfway through, subtle 94% close shrink, zero bounce).",
+        "EnabledByDefault": false,
+        "Id": "vellum_window_spring",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vellum Window Spring"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

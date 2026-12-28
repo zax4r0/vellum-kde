@@ -1,0 +1,14 @@
+# Vellum-inspired Breeze Window Decoration settings
+# Seamless Frost header bar, centered title, clean hairline border, zero chrome clutter.
+
+[Common]
+OutlineCloseButton=false
+ShadowSize=ShadowLarge
+ShadowStrength=45
+
+[Windeco]
+ButtonSize=ButtonSmall
+DrawBackgroundGradient=false
+DrawBorderOnMaximizedWindows=false
+DrawTitleBarSeparator=false
+TitleAlignment=AlignCenter

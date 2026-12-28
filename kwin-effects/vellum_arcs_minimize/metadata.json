@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Inspired by Niccolò Venerandi's Tokamak proposal"
+            }
+        ],
+        "Category": "Window Open/Close Animation",
+        "Description": "Vellum Arcs & Origin minimize/unminimize animation: curves toward/from the task manager icon with 60% leading axis swapped on reverse.",
+        "EnabledByDefault": false,
+        "Id": "vellum_arcs_minimize",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vellum Arcs Minimize"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

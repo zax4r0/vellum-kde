@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Inspired by Niccolò Venerandi's Tokamak proposal"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Vellum Arcs maximize/restore animation: vertical axis leads at 60% duration when maximizing, and horizontal axis leads when restoring.",
+        "EnabledByDefault": false,
+        "Id": "vellum_arcs_maximize",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vellum Arcs Maximize"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

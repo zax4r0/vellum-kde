@@ -1,0 +1,158 @@
+@import 'colors.css';
+
+/* Vellum x Material 3 (M3) Dark — GTK3 */
+@define-color accent_color #6ea8fe;
+@define-color accent_bg_color #3668b0;
+@define-color accent_fg_color #f0f5ff;
+@define-color window_bg_color #171c23;
+@define-color window_fg_color #e2e6ed;
+@define-color view_bg_color #13171d;
+@define-color view_fg_color #e2e6ed;
+@define-color headerbar_bg_color rgba(31, 37, 47, 0.84);
+@define-color headerbar_fg_color #e2e6ed;
+@define-color headerbar_border_color transparent;
+@define-color headerbar_backdrop_color rgba(26, 31, 40, 0.78);
+@define-color card_bg_color #1f252f;
+@define-color card_fg_color #e2e6ed;
+@define-color popover_bg_color rgba(31, 37, 47, 0.86);
+@define-color popover_fg_color #e2e6ed;
+@define-color dialog_bg_color #171c23;
+@define-color dialog_fg_color #e2e6ed;
+
+/* CSD Window Frame: subtle 6px corners & whisper M3 outline */
+window.csd decoration,
+window.solid-csd decoration,
+decoration {
+  border: 1px solid rgba(226, 230, 237, 0.10);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+window.csd decoration:backdrop,
+decoration:backdrop {
+  border: 1px solid rgba(226, 230, 237, 0.06);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.maximized decoration,
+.fullscreen decoration,
+.tiled decoration {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Frost Headerbar */
+headerbar,
+.titlebar {
+  background-color: @headerbar_bg_color;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Monochrome left-only CSD window buttons: animated opacity hover, zero box */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: rgba(226, 230, 237, 0.55);
+  transition: color 120ms ease-out, opacity 120ms ease-out;
+}
+
+headerbar button.titlebutton:hover,
+.titlebar button.titlebutton:hover {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: rgba(226, 230, 237, 1.0);
+}
+
+/* Borderless M3 Tonal Surfaces */
+button {
+  border-radius: 5px;
+  border: none;
+  box-shadow: none;
+  background-image: none;
+  background-color: #272e3a;
+  color: #e2e6ed;
+  transition: background-color 120ms ease-out;
+}
+
+button:hover {
+  background-color: #313b4b;
+}
+
+button:active,
+button:checked {
+  background-color: #27446d;
+}
+
+entry,
+spinbutton {
+  border-radius: 5px;
+  border: none;
+  box-shadow: none;
+  background-color: #0e1217;
+  color: #e2e6ed;
+  transition: background-color 120ms ease-out;
+}
+
+entry:focus,
+spinbutton:focus-within {
+  box-shadow: inset 0 0 0 1px #6ea8fe;
+}
+
+popover,
+menu,
+.context-menu {
+  border-radius: 7px;
+  background-color: @popover_bg_color;
+  border: 1px solid rgba(226, 230, 237, 0.08);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.36);
+}
+
+menuitem,
+modelbutton {
+  border-radius: 5px;
+  transition: background-color 100ms ease-out;
+}
+
+menuitem:hover,
+modelbutton:hover {
+  background-color: rgba(110, 168, 254, 0.16);
+}
+
+frame > border,
+.frame {
+  border: none;
+  border-radius: 7px;
+  background-color: #1f252f;
+}
+
+placessidebar,
+.sidebar {
+  background-color: #13171d;
+  border: none;
+}
+
+notebook > header {
+  background-color: transparent;
+  border: none;
+}
+
+notebook > header tab {
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  transition: background-color 120ms ease-out;
+}
+
+notebook > header tab:hover {
+  background-color: rgba(226, 230, 237, 0.06);
+}
+
+notebook > header tab:checked {
+  background-color: rgba(110, 168, 254, 0.22);
+}

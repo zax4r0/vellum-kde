@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Inspired by Niccolò Venerandi's Tokamak proposal"
+            }
+        ],
+        "Category": "Appearance",
+        "Description": "Vellum Origin & Spring animation for menus, tooltips, Kickoff, notifications, and OSDs (grows from pointer or panel edge, opaque halfway through, critically damped).",
+        "EnabledByDefault": false,
+        "Id": "vellum_origin_popups",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vellum Origin Popups"
+    },
+    "X-KDE-Ordering": 60,
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

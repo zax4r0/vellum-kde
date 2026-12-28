@@ -1,0 +1,37 @@
+# Vellum-inspired KWin settings
+# - Strong smooth Frost blur (no grain/noise) + Background Contrast boost
+# - Modal Veil via KWin's dialogparent effect
+# - Custom Vellum scripted JS animation effects:
+#     * vellum_origin_popups  (Origin + Spring popups/menus/Kickoff/OSDs, opaque halfway)
+#     * vellum_arcs_maximize  (Arcs: 60% vertical lead on maximize, horizontal lead on restore)
+#     * vellum_arcs_minimize  (Arcs + Origin: curved taskbar path, reversed on minimize)
+#     * vellum_window_spring  (Critically-damped OutQuint window open/close, 94% close shrink)
+# - Solid opaque Pastel windows (translucency on move/resize disabled)
+
+[org.kde.kdecoration2]
+BorderSize=Tiny
+library=org.kde.breeze
+theme=Breeze
+
+[Effect-blur]
+BlurStrength=11
+NoiseStrength=0
+
+[Plugins]
+blurEnabled=true
+contrastEnabled=true
+dialogparentEnabled=true
+translucencyEnabled=false
+fadingpopupsEnabled=false
+scaleEnabled=false
+squashEnabled=false
+maximizeEnabled=false
+kinetic_fadingpopupsEnabled=false
+kinetic_maximizeEnabled=false
+kinetic_scaleEnabled=false
+kinetic_squashEnabled=false
+vellum_origin_popupsEnabled=true
+vellum_arcs_maximizeEnabled=true
+vellum_arcs_minimizeEnabled=true
+vellum_window_springEnabled=true
+kwin4_effect_geometry_changeEnabled=true

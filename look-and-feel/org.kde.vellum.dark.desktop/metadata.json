@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Inspired by Niccolò Venerandi's Tokamak proposal"
+            }
+        ],
+        "Category": "Global Themes (Plasma 6)",
+        "Description": "Vellum Dark Global Theme for KDE Plasma 6.8: calm neutral-slate Pastel surfaces, Frost blur + contrast panels/popups, Union CSS controls, and Vellum Arcs/Origin/Spring KWin animations.",
+        "EnabledByDefault": true,
+        "Id": "org.kde.vellum.dark.desktop",
+        "License": "GPL-2.0-or-later",
+        "Name": "Vellum Dark",
+        "Version": "1.0.0",
+        "Website": "https://thelibre.news/a-proposal-for-a-new-kde-styling-system/"
+    },
+    "X-Plasma-MainScript": "defaults"
+}
